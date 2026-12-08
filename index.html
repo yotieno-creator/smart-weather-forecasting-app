@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101d33">
+
+    <title>SkyCast | Smart Weather Forecast</title>
+
+    <meta name="description"
+        content="Real-time weather information and forecasts worldwide.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="#" class="logo">
+            <span class="logo-icon">☀</span>
+            <span>Sky<span>Cast</span></span>
+        </a>
+
+        <form id="search-form" class="search-form">
+
+            <input
+                type="search"
+                id="city-search"
+                placeholder="Search any city worldwide..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <div class="header-controls">
+
+            <button id="location-button" class="location-button"
+                type="button">
+                📍 My Location
+            </button>
+
+            <div class="unit-selector">
+                <button class="unit-button active"
+                    data-unit="metric" type="button">°C</button>
+
+                <button class="unit-button"
+                    data-unit="imperial" type="button">°F</button>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- INTRODUCTION -->
+        <section class="intro">
+
+            <div>
+                <p class="eyebrow">YOUR WEATHER COMPANION</p>
+                <h1>Weather Dashboard</h1>
+                <p id="current-date">Loading date...</p>
+            </div>
+
+            <span class="live-status">
+                <span class="live-dot"></span> Live Weather
+            </span>
+
+        </section>
+
+        <!-- ERROR MESSAGE -->
+        <div id="error-message" class="error-message"
+            role="alert" hidden></div>
+
+        <!-- LOADING -->
+        <div id="loading-indicator" class="loading" hidden>
+            <div class="spinner"></div>
+            <span>Fetching weather information...</span>
+        </div>
+
+        <!-- CURRENT WEATHER -->
+        <section class="weather-card" id="weather-background">
+
+            <div class="weather-header">
+
+                <div>
+                    <p class="card-label">CURRENT WEATHER</p>
+
+                    <h2 id="city-name">Search for a city</h2>
+
+                    <p id="country-name">
+                        Discover weather around the world
+                    </p>
+                </div>
+
+                <button id="add-favourite"
+                    class="favorite-button"
+                    type="button"
+                    aria-label="Add to favourites">☆</button>
+
+            </div>
+
+            <div class="weather-main">
+
+                <div class="temperature-section">
+
+                    <h3 id="temperature">--°</h3>
+
+                    <p id="weather-description">
+                        Waiting for weather information
+                    </p>
+
+                    <p id="temperature-range">
+                        High: --° | Low: --°
+                    </p>
+
+                    <p>
+                        Feels like:
+                        <strong id="feels-like">--°</strong>
+                    </p>
+
+                </div>
+
+                <div class="weather-image">
+
+                    <img id="weather-icon"
+                        src=""
+                        alt="Weather condition"
+                        hidden>
+
+                    <span id="weather-icon-fallback">☀</span>
+
+                </div>
+
+            </div>
+
+            <div class="sun-details">
+
+                <div>
+                    <span>🌅 Sunrise</span>
+                    <strong id="sunrise">--:--</strong>
+                </div>
+
+                <div>
+                    <span>🌇 Sunset</span>
+                    <strong id="sunset">--:--</strong>
+                </div>
+
+                <div>
+                    <span>Last updated</span>
+                    <strong id="updated-at">--</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- WEATHER DETAILS -->
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">WEATHER INFORMATION</p>
+                    <h2>Weather Conditions</h2>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+
+                <article class="metric-card">
+                    <span>💧</span>
+                    <p>Humidity</p>
+                    <h3 id="humidity">--%</h3>
+                </article>
+
+                <article class="metric-card">
+                    <span>💨</span>
+                    <p>Wind Speed</p>
+                    <h3 id="wind-speed">--</h3>
+                </article>
+
+                <article class="metric-card">
+                    <span>🌡️</span>
+                    <p>Pressure</p>
+                    <h3 id="pressure">-- hPa</h3>
+                </article>
+
+                <article class="metric-card">
+                    <span>👁️</span>
+                    <p>Visibility</p>
+                    <h3 id="visibility">-- km</h3>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- HOURLY FORECAST -->
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">UPCOMING WEATHER</p>
+                    <h2>Hourly Forecast</h2>
+                </div>
+                <span class="section-note">3-hour intervals</span>
+            </div>
+
+            <div id="hourly-forecast" class="hourly-grid">
+                <p class="empty-state">
+                    Search for a city to view the forecast.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- FIVE DAY FORECAST -->
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PLAN AHEAD</p>
+                    <h2>5-Day Forecast</h2>
+                </div>
+            </div>
+
+            <div id="daily-forecast" class="daily-grid">
+                <p class="empty-state">
+                    Your forecast will appear here.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- FAVOURITE CITIES -->
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SAVED LOCATIONS</p>
+                    <h2>Favourite Cities</h2>
+                </div>
+            </div>
+
+            <div id="favourite-cities" class="favourites-grid">
+
+                <p class="empty-state">
+                    You have not saved any favourite cities.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <strong>SkyCast Weather</strong>
+
+        <p>
+            Weather data powered by OpenWeatherMap.
+        </p>
+
+        <p>
+            © <span id="footer-year"></span> SkyCast
+        </p>
+
+    </footer>
+
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+</body>
+</html>
